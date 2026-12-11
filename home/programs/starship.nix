@@ -2,18 +2,18 @@
   ...
 }:
 {
-  programs.foot = {
+  programs.starship = {
     enable = true;
-
+    # Configuration written to ~/.config/starship.toml
     settings = {
-      main = {
-        include = "~/.config/foot/themes/noctalia";
-        font = "JetBrains Mono:size=11";
+      add_newline = false;
+
+      character = {
+        success_symbol = "[➜](bold green)";
+        error_symbol = "[➜](bold red)";
       };
 
-      scrollback = {
-        multiplier = "4.0";
-      };
+      git_branch.symbol = " ";
     };
   };
 }

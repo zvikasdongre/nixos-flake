@@ -216,12 +216,6 @@ in {
     # Power management
     lm_sensors
 
-    # Fonts
-    jetbrains-mono
-    ubuntu-sans
-    noto-fonts
-    material-symbols
-
     # Common Programs
     # vscode
     nemo-with-extensions
@@ -256,7 +250,7 @@ in {
       jetbrains-mono
       ubuntu-sans
       noto-fonts
-      material-symbols
+      nerd-fonts.jetbrains-mono
     ];
     fontconfig = {
       defaultFonts = {
