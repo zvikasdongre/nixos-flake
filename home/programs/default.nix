@@ -5,6 +5,7 @@
     ./qbittorrent.nix
     ./starship.nix
     ./niri.nix
+    ./hyprland.nix
     ./foot.nix
   ];
 }
