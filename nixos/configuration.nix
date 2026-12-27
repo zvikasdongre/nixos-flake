@@ -234,6 +234,8 @@ in {
     # chromium
     imagemagick
 
+    anomaly-hex
+
     # themes & theming utilities
     mint-cursor-themes
     kvmarwaita
@@ -290,6 +292,8 @@ in {
       443
     ];
   };
+
+  documentation.doc.enable = false;
 
   system.stateVersion = "25.05";
 }
