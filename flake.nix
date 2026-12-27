@@ -44,13 +44,13 @@
     }@inputs:
     {
       nixosConfigurations = {
-        kronos = nixpkgs.lib.nixosSystem {
+        antares = nixpkgs.lib.nixosSystem {
           specialArgs = {
             inherit inputs;
             inherit nix-cachyos-kernel;
           };
           modules = [
-            ./hosts/kronos/configuration.nix
+            ./hosts/antares/configuration.nix
             home-manager.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;

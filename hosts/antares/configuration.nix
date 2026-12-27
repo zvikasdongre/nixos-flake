@@ -53,7 +53,7 @@
     };
   };
 
-  networking.hostName = "kronos";
+  networking.hostName = "antares";
 
   # Install firefox.
   programs.firefox.enable = true;
