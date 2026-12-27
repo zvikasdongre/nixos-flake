@@ -153,6 +153,54 @@
         "type": "github"
       }
     },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1798133650,
+        "narHash": "sha256-ejmD5mC0S2N2E7mJDaY4AW9CZSJ1CThjysHPc/swVrg=",
+        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1151249.cdaea047fcab/nixexprs.tar.zst"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+      }
+    },
+    "noctalia": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_3"
+      },
+      "locked": {
+        "lastModified": 1798345913,
+        "narHash": "sha256-5Kp8tdc6dSGBpOJzIsYgCo4npYW0H03ATncCq6VWjuM=",
+        "owner": "noctalia-dev",
+        "repo": "noctalia",
+        "rev": "d07941ef234278f1c7d181b8e65d1474ab6bee6b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "ref": "cachix",
+        "repo": "noctalia",
+        "type": "github"
+      }
+    },
+    "noctalia-plugins": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798023243,
+        "narHash": "sha256-YusIGAgoCIaLmRJ54q4bW4uJXnNrUALJ0D95wdgw9Hw=",
+        "owner": "noctalia-dev",
+        "repo": "official-plugins",
+        "rev": "0f2a361af7d3e9fc3f7c23215ac7df2cfbcf9196",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "official-plugins",
+        "type": "github"
+      }
+    },
     "nvf": {
       "inputs": {
         "flake-compat": "flake-compat_2",
@@ -180,6 +228,8 @@
         "home-manager": "home-manager",
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nixpkgs": "nixpkgs_2",
+        "noctalia": "noctalia",
+        "noctalia-plugins": "noctalia-plugins",
         "nvf": "nvf"
       }
     }

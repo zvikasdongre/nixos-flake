@@ -10,6 +10,7 @@
     ./git.nix
     ./hyprland.nix
     ./niri.nix
+    ./noctalia.nix
     ./nvf.nix
     ./qbittorrent.nix
     ./starship.nix

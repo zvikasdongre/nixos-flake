@@ -6,7 +6,6 @@
   environment.systemPackages = with pkgs; [
     nixfmt
     ripgrep
-    gpu-screen-recorder
     python314
     brightnessctl
     wakatime-cli

@@ -120,12 +120,6 @@
     withUWSM = true;
   };
 
-  # Noctalia
-  programs.noctalia = {
-    enable = true;
-    recommendedServices.enable = true;
-  };
-
   programs.seahorse.enable = true;
 
   programs.fuse = {
