@@ -2,7 +2,8 @@
   pkgs,
   config,
   ...
-}: {
+}:
+{
   imports = [
     ./programs
     ./services
@@ -23,6 +24,8 @@
     name = "Bibata-Modern-Classic";
     size = 24;
   };
+
+  home.backupFileExtension = "hm-backup";
 
   gtk = {
     enable = true;

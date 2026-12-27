@@ -1,18 +1,15 @@
 {
-  config,
   pkgs,
-  inputs,
   lib,
   nix-cachyos-kernel,
   ...
-}: let
-  custom-whitesur-icon-theme = pkgs.whitesur-icon-theme.override {
-    alternativeIcons = true;
-  };
-in {
+}:
+{
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+
+    ../../modules/nixos
   ];
 
   nixpkgs.overlays = [
@@ -35,7 +32,7 @@ in {
       gfxmodeEfi = "1600x1200x32,auto";
       efiSupport = true;
       efiInstallAsRemovable = false; # Otherwise /boot/EFI/BOOT/BOOTX64.EFI isn't generated
-      devices = ["nodev"];
+      devices = [ "nodev" ];
       useOSProber = false;
       extraEntriesBeforeNixOS = false;
 
@@ -59,22 +56,6 @@ in {
   networking.hostName = "kronos";
   networking.networkmanager.enable = true;
   hardware.bluetooth.enable = true;
-
-  time.timeZone = "Asia/Kolkata";
-
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "en_IN";
-    LC_IDENTIFICATION = "en_IN";
-    LC_MEASUREMENT = "en_IN";
-    LC_MONETARY = "en_IN";
-    LC_NAME = "en_IN";
-    LC_NUMERIC = "en_IN";
-    LC_PAPER = "en_IN";
-    LC_TELEPHONE = "en_IN";
-    LC_TIME = "en_IN";
-  };
 
   services.xserver.enable = false;
 
@@ -112,18 +93,6 @@ in {
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.login.enableGnomeKeyring = true;
 
-  # Enable sound with pipewire.
-  services.pulseaudio.enable = false;
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    # If you want to use JACK applications, uncomment this
-    #jack.enable = true;
-  };
-
   security.wrappers.btop = {
     source = "${pkgs.btop}/bin/btop";
     capabilities = "cap_perfmon+ep";
@@ -138,7 +107,7 @@ in {
       "networkmanager"
       "wheel"
     ];
-    packages = [];
+    packages = [ ];
   };
 
   # Install firefox.
@@ -183,96 +152,69 @@ in {
       enable = true;
       # extraPortals = [pkgs.xdg-desktop-portal-gtk];
       config = {
-        common.default = ["hyprland"];
+        common.default = [ "hyprland" ];
         hyprland = {
-          default = ["hyprland"];
+          default = [ "hyprland" ];
         };
       };
     };
   };
 
-  environment.systemPackages = with pkgs; [
-    # Essentials / Utilities
-    wget
-    jq
-    gnome-keyring
-    libsecret
-    brightnessctl
-    dunst
-    libnotify
-    xstow
-    efibootmgr
-    nixfmt
-    usbutils
-    libmtp
-    glib
-    wev
-    python314
-    nil
-    nixd
-    gpu-screen-recorder
-    ripgrep
-
-    # Power management
-    lm_sensors
-
-    # Common Programs
-    # vscode
-    nemo-with-extensions
-    fastfetch
-    ghostty
-    gh
-    cava
-    stow
-    atuin
-    btop
-    pix
-    # obsidian
-    zed-editor
-    vlc
-    mpv
-    # chromium
-    imagemagick
-
-    anomaly-hex
-
-    # themes & theming utilities
-    mint-cursor-themes
-    kvmarwaita
-    custom-whitesur-icon-theme
-    whitesur-gtk-theme
-    nwg-look
-    libsForQt5.qt5ct
-    kdePackages.qt6ct
-    kdePackages.qtstyleplugin-kvantum
-  ];
-
-  fonts = {
-    packages = with pkgs; [
-      jetbrains-mono
-      ubuntu-sans
-      noto-fonts
-      nerd-fonts.jetbrains-mono
-    ];
-    fontconfig = {
-      defaultFonts = {
-        serif = [
-          "Liberation Serif"
-        ];
-        sansSerif = [
-          "Ubuntu Sans"
-        ];
-        monospace = ["JetBrains Mono"];
-      };
-    };
-    fontDir.enable = true;
-  };
-
-  qt = {
-    enable = true;
-    platformTheme = "qt5ct";
-    style = "kvantum";
-  };
+  #   environment.systemPackages = with pkgs; [
+  #     # Essentials / Utilities
+  #     wget
+  #     jq
+  #     gnome-keyring
+  #     libsecret
+  #     brightnessctl
+  #     dunst
+  #     libnotify
+  #     xstow
+  #     efibootmgr
+  #     nixfmt
+  #     usbutils
+  #     libmtp
+  #     glib
+  #     wev
+  #     python314
+  #     nil
+  #     nixd
+  #     gpu-screen-recorder
+  #     ripgrep
+  #
+  #     # Power management
+  #     lm_sensors
+  #
+  #     # Common Programs
+  #     # vscode
+  #     nemo-with-extensions
+  #     fastfetch
+  #     ghostty
+  #     gh
+  #     cava
+  #     stow
+  #     atuin
+  #     btop
+  #     pix
+  #     # obsidian
+  #     zed-editor
+  #     vlc
+  #     mpv
+  #     # chromium
+  #     imagemagick
+  #
+  #     anomaly-hex
+  #
+  #     # themes & theming utilities
+  #     mint-cursor-themes
+  #     kvmarwaita
+  #     custom-whitesur-icon-theme
+  #     whitesur-gtk-theme
+  #     nwg-look
+  #     libsForQt5.qt5ct
+  #     kdePackages.qt6ct
+  #     kdePackages.qtstyleplugin-kvantum
+  #   ];
 
   hardware.graphics = {
     enable = true;
