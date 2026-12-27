@@ -1,7 +1,8 @@
 {
   pkgs,
   ...
-}: {
+}:
+{
   environment.systemPackages = with pkgs; [
     # Essentials
     jq
@@ -40,4 +41,17 @@
     anomaly-hex
 
   ];
+
+  # Hyprland
+  programs.hyprland = {
+    enable = true;
+    withUWSM = true;
+  };
+
+  programs.seahorse.enable = true;
+
+  programs.fuse = {
+    enable = true;
+    userAllowOther = true;
+  };
 }

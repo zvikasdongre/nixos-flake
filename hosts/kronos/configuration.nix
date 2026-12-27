@@ -54,44 +54,10 @@
   };
 
   networking.hostName = "kronos";
-  networking.networkmanager.enable = true;
-  hardware.bluetooth.enable = true;
 
-  services.xserver.enable = false;
-
-  # Enable Android UDEV rules
-  services.udev.enable = true;
-
-  services.gvfs.enable = true;
-  services.udisks2.enable = true;
-
-  services.greetd.enable = true;
-  services.displayManager.noctalia-greeter = {
-    enable = true;
-    settings = {
-      appearance.hide_logo = true;
-      cursor.size = 24;
-      keyboard.layout = "us";
-    };
-    cursorTheme = {
-      package = pkgs.bibata-cursors;
-      name = "Bibata-Modern-Ice";
-    };
-  };
-
-  services.logind.settings.Login = {
-    HandlePowerKey = "ignore";
-  };
-
-  # Enable CUPS to print documents.
-  services.printing.enable = true;
-
-  services.upower.enable = true;
-  services.power-profiles-daemon.enable = false;
-  services.tuned.enable = true;
-
-  services.gnome.gnome-keyring.enable = true;
-  security.pam.services.login.enableGnomeKeyring = true;
+  # Install firefox.
+  programs.firefox.enable = true;
+  programs.chromium.enable = true;
 
   security.wrappers.btop = {
     source = "${pkgs.btop}/bin/btop";
@@ -101,6 +67,7 @@
   };
 
   users.users.vikas = {
+    password = "changeme";
     isNormalUser = true;
     description = "Vikas Dongre";
     extraGroups = [
@@ -110,21 +77,11 @@
     packages = [ ];
   };
 
-  # Install firefox.
-  programs.firefox.enable = true;
-  programs.chromium.enable = true;
-
-  # Hyprland
-  programs.hyprland = {
+  hardware.graphics = {
     enable = true;
-    withUWSM = true;
-  };
-
-  programs.seahorse.enable = true;
-
-  programs.fuse = {
-    enable = true;
-    userAllowOther = true;
+    extraPackages = with pkgs; [
+      intel-media-driver
+    ];
   };
 
   # Allow unfree packages
@@ -140,94 +97,8 @@
     ];
   };
 
-  xdg = {
-    mime.enable = true;
-    portal = {
-      enable = true;
-      # extraPortals = [pkgs.xdg-desktop-portal-gtk];
-      config = {
-        common.default = [ "hyprland" ];
-        hyprland = {
-          default = [ "hyprland" ];
-        };
-      };
-    };
-  };
-
-  #   environment.systemPackages = with pkgs; [
-  #     # Essentials / Utilities
-  #     wget
-  #     jq
-  #     gnome-keyring
-  #     libsecret
-  #     brightnessctl
-  #     dunst
-  #     libnotify
-  #     xstow
-  #     efibootmgr
-  #     nixfmt
-  #     usbutils
-  #     libmtp
-  #     glib
-  #     wev
-  #     python314
-  #     nil
-  #     nixd
-  #     gpu-screen-recorder
-  #     ripgrep
-  #
-  #     # Power management
-  #     lm_sensors
-  #
-  #     # Common Programs
-  #     # vscode
-  #     nemo-with-extensions
-  #     fastfetch
-  #     ghostty
-  #     gh
-  #     cava
-  #     stow
-  #     atuin
-  #     btop
-  #     pix
-  #     # obsidian
-  #     zed-editor
-  #     vlc
-  #     mpv
-  #     # chromium
-  #     imagemagick
-  #
-  #     anomaly-hex
-  #
-  #     # themes & theming utilities
-  #     mint-cursor-themes
-  #     kvmarwaita
-  #     custom-whitesur-icon-theme
-  #     whitesur-gtk-theme
-  #     nwg-look
-  #     libsForQt5.qt5ct
-  #     kdePackages.qt6ct
-  #     kdePackages.qtstyleplugin-kvantum
-  #   ];
-
-  hardware.graphics = {
-    enable = true;
-    extraPackages = with pkgs; [
-      intel-media-driver
-    ];
-  };
-
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
   environment.variables.XDG_RUNTIME_DIR = "/run/user/$UID";
-
-  networking.firewall = {
-    enable = true;
-    allowedTCPPorts = [
-      22000 # Syncthing
-      80
-      443
-    ];
-  };
 
   documentation.doc.enable = false;
 
