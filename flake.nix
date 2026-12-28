@@ -62,23 +62,22 @@
           ];
         };
 
-        #         antares = nixpkgs.lib.nixosSystem {
-        #           specialArgs = {
-        #             inherit inputs;
-        #             inherit nix-cachyos-kernel;
-        #           };
-        #           modules = [
-        #             ./nixos/configuration.nix
-        #             home-manager.nixosModules.home-manager
-        #             {
-        #               home-manager.useGlobalPkgs = true;
-        #               home-manager.useUserPackages = true;
-        #
-        #               home-manager.users.vikas = import ./home;
-        #               home-manager.extraSpecialArgs = { inherit inputs; };
-        #             }
-        #           ];
-        #         };
+        kronos = nixpkgs.lib.nixosSystem {
+          specialArgs = {
+            inherit inputs;
+            inherit nix-cachyos-kernel;
+          };
+          modules = [
+            ./hosts/kronos/configuration.nix
+            home-manager.nixosModules.home-manager
+            {
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+              home-manager.users.vikas = import ./modules/home;
+              home-manager.extraSpecialArgs = { inherit inputs; };
+            }
+          ];
+        };
       };
     };
 }

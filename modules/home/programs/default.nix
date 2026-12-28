@@ -9,6 +9,7 @@
     ./ghostty.nix
     ./git.nix
     ./hyprland.nix
+    ./librewolf.nix
     ./niri.nix
     ./noctalia.nix
     ./nvf.nix
