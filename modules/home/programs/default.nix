@@ -13,6 +13,7 @@
     ./niri.nix
     ./noctalia.nix
     ./nvf.nix
+    ./prismlauncher.nix
     ./qbittorrent.nix
     ./starship.nix
     ./zed-editor.nix

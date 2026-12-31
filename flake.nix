@@ -21,6 +21,11 @@
       url = "github:noctalia-dev/official-plugins";
       flake = false;
     };
+
+    prismlauncher = {
+      url = "github:Diegiwg/PrismLauncher-Cracked";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   nixConfig = {
