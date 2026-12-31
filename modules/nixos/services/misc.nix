@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   services.xserver.enable = false;
 
@@ -30,8 +30,8 @@
   services.printing.enable = true;
 
   services.upower.enable = true;
-  services.power-profiles-daemon.enable = false;
-  services.tuned.enable = true;
+  services.power-profiles-daemon.enable = lib.mkDefault false;
+  services.tuned.enable = lib.mkDefault true;
 
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.login.enableGnomeKeyring = true;
