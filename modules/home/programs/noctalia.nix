@@ -306,7 +306,11 @@
             "qt"
             "umbriel"
           ];
-          community_ids = [ "pywalfox-beta4" ];
+          community_ids = [
+            "pywalfox"
+            "prismlauncher"
+            "zed"
+          ];
         };
       };
       wallpaper = {
