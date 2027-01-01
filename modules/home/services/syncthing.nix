@@ -8,13 +8,17 @@
     settings = {
       devices = {
         "Phone" = {
-          id = "MSSR2JQ-I7R4NLL-LZFXP2X-Y2D7O3M-DMUB4NI-KUHRF6C-BWJVKZE-HJSZEAA";
+          id = "NBXAHLS-PNGADP7-PASPMOP-UEPS2TF-NIEJDDU-3LTY2PL-HABI2Z7-6VLGYA5";
         };
       };
 
       folders = {
         "ObsidianVault" = {
           path = "${config.home.homeDirectory}/ObsidianVault";
+          devices = [ "Phone" ];
+        };
+        "Documents" = {
+          path = "${config.home.homeDirectory}/Documents";
           devices = [ "Phone" ];
         };
       };
